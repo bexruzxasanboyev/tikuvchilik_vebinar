@@ -14,7 +14,7 @@ async function sendFormData() {
     formData.append("Royhatdan o'tgan vaqti", formDataObj.SanaSoat);
 
     const response = await fetch(
-      "https://script.google.com/macros/s/AKfycbwqKe62Ch03GN_z_afxdV8bf04EfkyLsjRzXlBWqn7O8lI-G1P8zaqcg3nJ-tAgwHdz/exec",
+      "https://script.google.com/macros/s/AKfycbwo74Z_18yYgsFCbujK3EEbV6xgPTCyzIeEEZhuKbqlNMbzWukD5E4ZOzhE1uWmEDnz/exec",
       { method: "POST", body: formData, keepalive: true },
     );
     if (!response.ok) throw new Error("API response was not ok");
