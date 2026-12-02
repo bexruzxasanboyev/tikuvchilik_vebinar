@@ -14,13 +14,13 @@ async function sendFormData() {
     formData.append("Royhatdan o'tgan vaqti", formDataObj.SanaSoat);
 
     const response = await fetch(
-      "https://script.google.com/macros/s/AKfycbwRtVu6OODL5WAuNdFA5WCwOW8Ej59bJO9DZa-UcHuEmOyr_YJmS4op4bNZLwEASO06bg/exec",
+      "https://script.google.com/macros/s/AKfycbwqKe62Ch03GN_z_afxdV8bf04EfkyLsjRzXlBWqn7O8lI-G1P8zaqcg3nJ-tAgwHdz/exec",
       { method: "POST", body: formData, keepalive: true },
     );
     if (!response.ok) throw new Error("API response was not ok");
-    const result = await response.json();
-    if (result.ok !== true || result.sheet !== "Lead") {
-      throw new Error(result.message || "Lead saqlangani tasdiqlanmadi");
+    const result = await response.json().catch(() => null);
+    if (result && (result.ok === false || result.result === "error")) {
+      throw new Error(result.message || result.error || "Lead saqlanmadi");
     }
     // Do not remove a newer registration submitted in another tab.
     if (localStorage.getItem("formData") === formDataRaw) {
