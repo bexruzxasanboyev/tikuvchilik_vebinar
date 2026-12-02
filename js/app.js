@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("pageshow", () => {
     submitButton.disabled = false;
-    submitButton.textContent = "DAVOM ETISH";
+    submitButton.textContent = "YUBORISH";
   });
 
   form.addEventListener("submit", (event) => {
@@ -49,6 +49,16 @@ document.addEventListener("DOMContentLoaded", () => {
       submitButton.disabled = false;
       return;
     }
-    window.location.href = "/thankYou.html";
+    // Lead faqat to'g'ri raqam yuborilganda, bir marta; Pixel ulgurishi uchun o'tishni biroz kutamiz.
+    let leadSent = false;
+    try {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Lead");
+        leadSent = true;
+      }
+    } catch {}
+    setTimeout(() => {
+      window.location.href = "/thankYou.html";
+    }, leadSent ? 500 : 0);
   });
 });
